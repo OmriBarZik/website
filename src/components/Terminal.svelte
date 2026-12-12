@@ -176,6 +176,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-100);
+    white-space: nowrap;
     padding: var(--space-100) var(--space-200);
     background: var(--code-bar);
     border-bottom: 1px solid var(--code-hairline);
@@ -188,6 +189,9 @@
   }
 
   .tm-bar .fname {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     margin-left: var(--space-100);
     font-size: 12px;
     color: var(--code-fname);
@@ -198,6 +202,8 @@
   }
 
   .tm-run {
+    flex: none;
+    white-space: nowrap;
     font-family: var(--label);
     font-size: 12px;
     font-weight: 600;
@@ -291,6 +297,16 @@
   @keyframes tmblink {
     50% {
       opacity: 0;
+    }
+  }
+
+  @media (width <= 720px) {
+    .tm-bar .d {
+      display: none;
+    }
+
+    .tm-bar .fname {
+      margin-left: 0;
     }
   }
 </style>

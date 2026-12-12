@@ -8,11 +8,28 @@ interface Props {
   post: CollectionEntry<'blog'>;
 }
 const { post } = Astro.props;
-const { title, description, pubDate, topic, readingTime, heroImage } =
+const { title, description, pubDate, readingTime, heroImage, series } =
   post.data;
 ---
 
-<a class="feat-card" href={`/blog/${post.id}/`} aria-label="Latest post">
+<a class="feat-card" href={`/blog/${post.id}/`}>
+  <div class="body">
+    <div class="meta">
+      <span class="latest">Latest</span>
+      <FormattedDate date={pubDate} />
+      <span>·</span>
+      <span>{readingTime}</span>
+    </div>
+    <h2>{title}</h2>
+    <p set:html={mdInline(description)} />
+    {
+      series && (
+        <p class="series">
+          Part {series.part} of {series.total} · {series.name}
+        </p>
+      )
+    }
+  </div>
   {
     heroImage ? (
       <Image src={heroImage} alt="" width={640} height={400} />
@@ -20,90 +37,93 @@ const { title, description, pubDate, topic, readingTime, heroImage } =
       <div class="ph" />
     )
   }
-  <div class="body">
-    <div class="eyebrow">
-      ★ Latest&nbsp;&nbsp;·&nbsp;&nbsp;<span class="topic">{topic}</span>
-    </div>
-    <h3>{title}</h3>
-    <p set:html={mdInline(description)} />
-    <div class="meta">
-      <span><FormattedDate date={pubDate} /></span>
-      <span>· {readingTime} read</span>
-    </div>
-  </div>
 </a>
 
 <style>
   .feat-card {
-    background: var(--surface-raised);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: var(--space-400);
+    padding: var(--space-400);
     border: 1px solid var(--border);
-    border-radius: var(--radius-200);
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    transition:
-      transform var(--duration-normal) var(--ease),
-      box-shadow var(--duration-normal) var(--ease);
+    border-radius: var(--radius-150);
+    background: var(--surface-raised);
   }
 
-  .feat-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lg);
-  }
-
-  /* :global(img) — the cover is an <Image> child component */
-  .feat-card .ph,
-  .feat-card :global(img) {
-    aspect-ratio: 16 / 10;
-    width: 100%;
-    object-fit: cover;
+  .feat-card:hover h2 {
+    color: var(--primary);
   }
 
   .body {
-    padding: var(--space-250) var(--space-300) var(--space-300);
-  }
-
-  .eyebrow {
     display: flex;
-    align-items: center;
-    gap: var(--space-100);
-    font-family: var(--label);
-    font-size: 11.5px;
-    letter-spacing: 0.04em;
-    color: var(--primary);
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  .eyebrow .topic {
-    color: var(--text-muted);
-  }
-
-  h3 {
-    font-weight: 500;
-    font-size: 25px;
-    line-height: 1.15;
-    margin: var(--space-150) 0 0;
-    letter-spacing: -0.01em;
-  }
-
-  p {
-    color: var(--text-muted);
-    font-size: 16px;
-    margin: var(--space-100) 0 0;
+    flex-direction: column;
+    gap: var(--space-150);
   }
 
   .meta {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--text-faint);
-    margin-top: var(--space-200);
     display: flex;
-    gap: var(--space-200);
+    flex-wrap: wrap;
+    gap: var(--space-150);
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .feat-card:hover {
-      transform: none;
+  .meta .latest {
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--label);
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    transition: color var(--duration-normal) var(--ease);
+  }
+
+  p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--text-soft);
+  }
+
+  p :global(code) {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--surface);
+    padding: 1px 5px;
+    border-radius: var(--radius-50);
+  }
+
+  .series {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* :global(img) — the cover is an <Image> child component */
+  .ph,
+  .feat-card :global(img) {
+    align-self: center;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius-100);
+  }
+
+  @media (width <= 720px) {
+    .feat-card {
+      padding: var(--space-250);
+      gap: var(--space-250);
+    }
+
+    h2 {
+      font-size: 24px;
     }
   }
 </style>

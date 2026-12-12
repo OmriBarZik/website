@@ -1,29 +1,81 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostList from '../../components/PostList.astro';
+import Archive from '../../components/Archive.svelte';
+import { TOPICS } from '../../consts';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
+
+const topicClass = (topic: string) =>
+  topic === 'TypeScript'
+    ? 'is-ts'
+    : topic === 'Docker'
+      ? 'is-docker'
+      : 'is-node';
+
+const data = posts.map((p) => ({
+  href: `/blog/${p.id}/`,
+  title: p.data.title,
+  description: p.data.description.replace(/`/g, ''),
+  topic: p.data.topic,
+  topicClass: topicClass(p.data.topic),
+  readingTime: p.data.readingTime,
+  month: p.data.pubDate.toLocaleDateString('en-us', {
+    month: 'long',
+    year: 'numeric',
+  }),
+  day: String(p.data.pubDate.getUTCDate()).padStart(2, '0'),
+}));
+
+const topics = TOPICS.map((t) => ({ label: t, topicClass: topicClass(t) }));
+
+const monthName = (d: Date) =>
+  d.toLocaleDateString('en-us', { month: 'long', year: 'numeric' });
+const newest = posts[0]?.data.pubDate;
+const oldest = posts[posts.length - 1]?.data.pubDate;
+const span =
+  newest && oldest
+    ? monthName(oldest) === monthName(newest)
+      ? monthName(newest)
+      : `${monthName(oldest)} to ${monthName(newest)}`
+    : '';
 ---
 
-<BaseLayout title="Latest posts — fake frontend" active="latest">
-  <section class="section" id="latest">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="kicker">The writing</span>
-          <h2>Latest posts</h2>
-          <p class="desc">
-            Everything published so far — new guides land most weeks.
-          </p>
-        </div>
-        <a class="btn btn-text" href="/rss.xml"
-          >RSS feed <span class="arr">→</span></a
-        >
-      </div>
-      <PostList posts={posts} />
-    </div>
+<BaseLayout title="Archive — fake frontend">
+  <section class="wrap archive">
+    <h1>Archive</h1>
+    <p class="summary">
+      {posts.length} posts · {TOPICS.length} topics{span && ` · ${span}`}
+    </p>
+    <Archive client:load posts={data} topics={topics} />
   </section>
 </BaseLayout>
+
+<style>
+  .archive {
+    padding-top: var(--space-600);
+    padding-bottom: var(--space-600);
+  }
+
+  h1 {
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  .summary {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: var(--space-150) 0 var(--space-400);
+  }
+
+  @media (width <= 720px) {
+    h1 {
+      font-size: 36px;
+    }
+  }
+</style>

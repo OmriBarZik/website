@@ -53,15 +53,14 @@ const progressGlyph = series
   title={title}
   description={stripInline(description)}
   image={heroImage}
-  active="latest"
 >
   <div class="progress" id="progress"></div>
 
   <article class="article">
     <div class="wrap art-head">
       <div class="crumbs">
-        <a href="/#latest">Guides</a><span class="sep">/</span>
-        <a href="/#latest">{topic}</a>
+        <a href="/blog/">Archive</a><span class="sep">/</span>
+        <span>{topic}</span>
         {
           series && (
             <>
@@ -94,7 +93,7 @@ const progressGlyph = series
         <span class="mdot"></span>
         <span class="stat">{readingTime} read</span>
         <span class="spacer"></span>
-        <a class={`tag ${topicClass}`} href="/#latest">{topic}</a>
+        <a class={`tag ${topicClass}`} href="/blog/">{topic}</a>
       </div>
 
       {

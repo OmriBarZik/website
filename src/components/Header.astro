@@ -1,40 +1,67 @@
 ---
-interface Props {
-  /** which nav item to mark active: 'latest' | 'sandboxes' | 'about' */
-  active?: string;
-}
-const { active } = Astro.props;
+// Floating pill header: wordmark on the left, search on the right.
+// Search jumps to the post index on the home page and focuses its filter;
+// Ctrl K / ⌘K does the same from anywhere.
 ---
 
-<header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href="/">fake frontend<span class="dot">.</span></a>
-    <nav class="nav">
-      <a href="/#latest" class:list={[active === 'latest' && 'active']}
-        >Latest</a
+<div class="wrap header-wrap">
+  <header class="site-header">
+    <a class="brand" href="/">fake frontend<span class="caret"></span></a>
+    <button
+      class="search-btn js-search"
+      type="button"
+      aria-label="Search posts"
+      aria-keyshortcuts="Control+K Meta+K"
+    >
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
       >
-      <a
-        href="/#playground"
-        class:list={['hide-sm', active === 'sandboxes' && 'active']}
-        >Sandboxes</a
-      >
-      <a href="/#about" class:list={['hide-sm', active === 'about' && 'active']}
-        >About</a
-      >
-      <span class="sep hide-sm"></span>
-      <button class="icon-btn" aria-label="Search" title="Search">
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="m20 20-3.5-3.5"></path>
-        </svg>
-      </button>
-    </nav>
-  </div>
-</header>
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <span class="search-label">Search</span>
+      <kbd class="js-search-key">Ctrl K</kbd>
+    </button>
+  </header>
+</div>
+
+<script>
+  const isMac = /Mac|iPhone|iPad/.test(
+    navigator.platform || navigator.userAgent,
+  );
+  document.querySelectorAll('.js-search-key').forEach((k) => {
+    k.textContent = isMac ? '⌘K' : 'Ctrl K';
+  });
+
+  const openSearch = () => {
+    const input = document.getElementById('post-search');
+    if (input instanceof HTMLInputElement) {
+      input.scrollIntoView({ block: 'center' });
+      input.focus({ preventScroll: true });
+    } else {
+      location.href = '/?search#posts';
+    }
+  };
+
+  document
+    .querySelectorAll('.js-search')
+    .forEach((b) => b.addEventListener('click', openSearch));
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+
+  if (new URLSearchParams(location.search).has('search')) {
+    document.getElementById('post-search')?.focus();
+  }
+</script>

@@ -71,7 +71,7 @@
     border: 1px solid
       color-mix(in oklab, var(--text-on-invert) 16%, transparent);
     background: color-mix(in oklab, var(--text-on-invert) 8%, transparent);
-    color: var(--code-fg-bright);
+    color: var(--text-on-invert);
     min-width: 240px;
     outline: none;
   }

@@ -29,6 +29,14 @@ body {
   font-optical-sizing: auto;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--label);
+  letter-spacing: -0.02em;
+}
+
 ::selection {
   background: color-mix(in oklab, var(--primary) 18%, transparent);
 }
@@ -75,6 +83,12 @@ body::before {
   padding: 0 var(--space-400);
 }
 
+@media (width <= 720px) {
+  .wrap {
+    padding: 0 var(--space-200);
+  }
+}
+
 .label {
   font-family: var(--label);
 }
@@ -101,16 +115,23 @@ body::before {
 
 /* ---------- brand wordmark (header + footer) ---------- */
 .brand {
-  font-family: var(--label);
-  font-weight: 700;
-  font-size: 21px;
-  letter-spacing: -0.02em;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--text-heading);
+  white-space: nowrap;
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
 }
 
-.brand .dot {
-  color: var(--primary);
+/* terminal-style block caret after the wordmark */
+.brand .caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--primary);
 }
 
 /* ---------- circular icon button (header + TOC share) ---------- */

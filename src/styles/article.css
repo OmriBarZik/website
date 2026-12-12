@@ -29,8 +29,8 @@
 }
 
 .art-head h1 {
-  font-weight: 500;
-  font-size: 52px;
+  font-weight: 600;
+  font-size: 46px;
   line-height: 1.06;
   letter-spacing: -0.02em;
   margin: var(--space-250) 0 0;
@@ -180,27 +180,17 @@
   text-wrap: pretty;
 }
 
-/* lead paragraph + drop cap */
+/* lead paragraph */
 .prose > p:first-of-type {
   font-size: 21px;
   line-height: 1.6;
   color: var(--text-soft);
 }
 
-.prose > p:first-of-type::first-letter {
-  font-family: var(--serif);
-  font-weight: 600;
-  color: var(--primary);
-  font-size: 3.6em;
-  float: left;
-  line-height: 0.72;
-  padding: var(--space-100) var(--space-150) 0 0;
-}
-
 .prose h2 {
-  font-weight: 500;
-  font-size: 31px;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   margin-top: 2em;
   scroll-margin-top: 90px;
@@ -360,7 +350,7 @@
   margin: 1.8em 0;
 }
 
-/* ---- Prism syntax theme — class-based, sepia palette (CSP-safe) ---- */
+/* ---- Prism syntax theme — class-based, paper palette (CSP-safe) ---- */
 .prose pre[class*='language-'],
 .codeblock pre[class*='language-'] {
   background: var(--code-bg);
@@ -377,7 +367,6 @@
   border-radius: var(--radius-150);
   padding: var(--space-200);
   border: 1px solid var(--code-border);
-  box-shadow: var(--shadow);
 }
 
 /* inside a titled CodeBlock the card already provides the chrome */
@@ -517,7 +506,8 @@
 }
 
 .pager .pt {
-  font-weight: 500;
+  font-family: var(--label);
+  font-weight: 600;
   font-size: 19px;
   line-height: 1.2;
   margin-top: var(--space-100);

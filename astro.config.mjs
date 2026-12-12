@@ -26,24 +26,24 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Newsreader',
-      cssVariable: '--font-newsreader',
-      weights: [400, 500, 600],
+      name: 'Source Serif 4',
+      cssVariable: '--font-source-serif',
+      weights: [400, 600],
       styles: ['normal', 'italic'],
       fallbacks: ['Georgia', 'Times New Roman', 'serif'],
     },
     {
       provider: fontProviders.google(),
-      name: 'Space Grotesk',
-      cssVariable: '--font-space-grotesk',
+      name: 'Geist',
+      cssVariable: '--font-geist',
       weights: [400, 500, 600, 700],
       fallbacks: ['system-ui', 'sans-serif'],
     },
     {
       provider: fontProviders.google(),
-      name: 'JetBrains Mono',
-      cssVariable: '--font-jetbrains-mono',
-      weights: [400, 500, 700],
+      name: 'Geist Mono',
+      cssVariable: '--font-geist-mono',
+      weights: [400, 500],
       fallbacks: ['ui-monospace', 'monospace'],
     },
   ],
@@ -54,7 +54,7 @@ export default defineConfig({
     processor: unified({ rehypePlugins: [rehypeSlug] }),
     // Prism highlights with CSS *classes* (`.token.keyword`, …) rather than
     // Shiki's inline `style` attributes — required for a strict CSP style-src.
-    // The sepia token theme lives in src/styles/article.css.
+    // The token theme lives in src/styles/article.css.
     syntaxHighlight: 'prism',
   },
   // Content-Security-Policy. Astro emits a <meta http-equiv> per page and

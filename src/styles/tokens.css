@@ -1,6 +1,6 @@
 /* ============================================================
-   Design tokens — Sepia theme · warm & literary dev blog
-   Newsreader (serif) · Space Grotesk (labels) · JetBrains Mono (code)
+   Design tokens — Paper theme · quiet, readable dev blog, light + dark
+   Source Serif 4 (prose) · Geist (labels/UI) · Geist Mono (code)
 
    Three tiers:
      1. primitives  — raw palette ramps (referenced only by tier 2)
@@ -16,34 +16,34 @@
 :root {
   /* font stacks come from Astro's Fonts API (see astro.config.mjs);
 	   fallbacks are already baked into each --font-* variable */
-  --serif: var(--font-newsreader), 'Georgia', 'Times New Roman', serif;
-  --label: var(--font-space-grotesk), system-ui, sans-serif;
-  --mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --serif: var(--font-source-serif), 'Georgia', 'Times New Roman', serif;
+  --label: var(--font-geist), system-ui, sans-serif;
+  --mono: var(--font-geist-mono), ui-monospace, monospace;
 
   /* ---------- TIER 1 · primitives (hex fallbacks) ---------- */
 
   /* neutral ramp (warm paper → ink) */
-  --paper: #f3eadd;
-  --paper-2: #fbf5ea;
-  --paper-3: #ece0cf;
-  --ink: #2a2018;
-  --ink-soft: #4a3d2e;
-  --muted: #7c6a54;
-  --faint: #a89a82;
-  --line: #e0d3bd;
-  --line-2: #d2c3a8;
+  --paper: #f7f6f2;
+  --paper-2: #efede6;
+  --paper-3: #e7e4db;
+  --ink: #18170f;
+  --ink-soft: #47443a;
+  --muted: #68645a;
+  --faint: #77736a;
+  --line: #dedad0;
+  --line-2: #cdc8bc;
 
   /* terracotta ramp (brand primary) — 500 = base, 700 = pressed */
-  --terracotta-50: #fef1e8;
-  --terracotta-100: #fddfd1;
-  --terracotta-200: #f7bfa9;
-  --terracotta-300: #e89476;
-  --terracotta-400: #d06946;
-  --terracotta-500: #b5451e;
-  --terracotta-600: #a53d14;
-  --terracotta-700: #97380f;
-  --terracotta-800: #762c0b;
-  --terracotta-900: #552008;
+  --terracotta-50: #f5e2d6;
+  --terracotta-100: #f0d2bf;
+  --terracotta-200: #e6b497;
+  --terracotta-300: #d98a5f;
+  --terracotta-400: #c9602f;
+  --terracotta-500: #b83d0b;
+  --terracotta-600: #a63609;
+  --terracotta-700: #932f07;
+  --terracotta-800: #742605;
+  --terracotta-900: #541b03;
 
   /* forest ramp (brand secondary) */
   --forest-50: #eff4eb;
@@ -58,40 +58,40 @@
   --forest-900: #1b2814;
 
   /* code & terminal theme (dark surface palette) */
-  --code-bg: #241b11;
-  --code-bar: #1c150d;
-  --code-text: #e7dcc6;
-  --code-text-dim: #cdbfa6; /* dim body/output foreground */
-  --code-fname: #b6a98f;
-  --code-amber: #e7b65f;
-  --code-amber-strong: #f0c574;
-  --term-out-bg: #1a130b;
-  --term-ok: #aac885;
-  --term-err: #ef8f6b;
-  --term-warn: #e7b65f;
-  --term-muted: #8e8068;
-  --term-cmd: #f0e6d2;
-  --term-cyan: #7fc4d4;
+  --code-bg: #efede6;
+  --code-bar: #e9e6de;
+  --code-text: #18170f;
+  --code-text-dim: #47443a; /* dim body/output foreground */
+  --code-fname: #68645a;
+  --code-amber: #b83d0b;
+  --code-amber-strong: #932f07;
+  --term-out-bg: #e9e6de;
+  --term-ok: #3b6620;
+  --term-err: #a63609;
+  --term-warn: #9a4a07;
+  --term-muted: #68645a;
+  --term-cmd: #18170f;
+  --term-cyan: #1f49b6;
 
   /* Prism syntax palette (sepia) */
-  --syntax-comment: #8e8068;
-  --syntax-keyword: #e6a3c4;
-  --syntax-function: #e7b65f;
-  --syntax-string: #aac885;
-  --syntax-number: #e2b15e;
-  --syntax-punctuation: #cdbfa6;
+  --syntax-comment: #68645a;
+  --syntax-keyword: #9c2259;
+  --syntax-function: #1f49b6;
+  --syntax-string: #3b6620;
+  --syntax-number: #9a4a07;
+  --syntax-punctuation: #47443a;
 
   /* window-control dots (code widgets + code block) */
-  --dot-red: #e06c5b;
-  --dot-yellow: var(--code-amber);
-  --dot-green: #9cc06f;
+  --dot-red: #d9604e;
+  --dot-yellow: #d9a23b;
+  --dot-green: #6e9c3f;
 
   /* code-chrome overlays (alpha — stay rgb, universally supported) */
-  --code-border: rgb(0 0 0 / 13%); /* outer border on warm bg */
-  --code-hairline: rgb(255 255 255 / 6%); /* inner bar divider   */
-  --code-divider: rgb(255 255 255 / 13%); /* button/dashed border */
-  --code-divider-strong: rgb(255 255 255 / 27%); /* hover border  */
-  --code-fg-bright: #fff; /* hover text on dark chrome */
+  --code-border: rgb(24 23 15 / 12%); /* outer border on paper bg */
+  --code-hairline: rgb(24 23 15 / 8%); /* inner bar divider    */
+  --code-divider: rgb(24 23 15 / 14%); /* button/dashed border */
+  --code-divider-strong: rgb(24 23 15 / 30%); /* hover border   */
+  --code-fg-bright: var(--ink); /* hover text on code chrome */
 
   /* ---------- TIER 2 · semantic roles ---------- */
 
@@ -163,7 +163,7 @@
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
 
   /* ---------- shadow · layered, warm-tinted, overhead light ---------- */
-  --shadow-hsl: 30deg 25% 18%; /* warm ink, not pure black */
+  --shadow-hsl: 50deg 20% 10%; /* warm ink, not pure black */
   --shadow-sm:
     0 1px 1px hsl(var(--shadow-hsl) / 6%), 0 2px 2px hsl(var(--shadow-hsl) / 6%);
   --shadow:
@@ -182,7 +182,7 @@
     0 26px 44px -12px hsl(var(--shadow-hsl) / 12%);
 
   /* ---------- layout widths ---------- */
-  --wrap: 1120px;
+  --wrap: 1200px;
   --read: 720px;
 }
 
@@ -191,27 +191,27 @@
 @supports (color: oklch(0% 0 0)) {
   :root {
     /* neutrals */
-    --paper: oklch(94.1% 0.02 77.3deg);
-    --paper-2: oklch(97.2% 0.016 82.8deg);
-    --paper-3: oklch(91.2% 0.026 76.8deg);
-    --ink: oklch(25.3% 0.021 60.3deg);
-    --ink-soft: oklch(36.9% 0.03 70.7deg);
-    --muted: oklch(53.5% 0.04 72.4deg);
-    --faint: oklch(69.2% 0.038 81.2deg);
-    --line: oklch(87.2% 0.033 81deg);
-    --line-2: oklch(82.2% 0.04 82.3deg);
+    --paper: oklch(97.3% 0.005 95.1deg);
+    --paper-2: oklch(94.6% 0.01 93.6deg);
+    --paper-3: oklch(91.9% 0.012 91.5deg);
+    --ink: oklch(20.3% 0.015 101.7deg);
+    --ink-soft: oklch(38.6% 0.017 93.2deg);
+    --muted: oklch(50.4% 0.016 88.8deg);
+    --faint: oklch(55.6% 0.014 86.9deg);
+    --line: oklch(88.9% 0.014 88.7deg);
+    --line-2: oklch(83.3% 0.017 88deg);
 
     /* terracotta */
-    --terracotta-50: oklch(96.5% 0.018 55deg);
-    --terracotta-100: oklch(92.5% 0.038 48deg);
-    --terracotta-200: oklch(85% 0.072 43deg);
-    --terracotta-300: oklch(74.5% 0.11 40.5deg);
-    --terracotta-400: oklch(63.5% 0.14 39deg);
-    --terracotta-500: oklch(53.8% 0.154 38.3deg);
-    --terracotta-600: oklch(50% 0.146 39.5deg);
-    --terracotta-700: oklch(47% 0.137 40.3deg);
-    --terracotta-800: oklch(39.5% 0.112 41deg);
-    --terracotta-900: oklch(32% 0.086 42deg);
+    --terracotta-50: oklch(92.5% 0.026 54.6deg);
+    --terracotta-100: oklch(88.4% 0.042 54.4deg);
+    --terracotta-200: oklch(80.8% 0.071 51.5deg);
+    --terracotta-300: oklch(70.6% 0.113 48.8deg);
+    --terracotta-400: oklch(60.9% 0.148 43.6deg);
+    --terracotta-500: oklch(53.2% 0.167 38.3deg);
+    --terracotta-600: oklch(49.3% 0.155 38.2deg);
+    --terracotta-700: oklch(45.1% 0.142 38.3deg);
+    --terracotta-800: oklch(38.4% 0.117 39.5deg);
+    --terracotta-900: oklch(30.9% 0.091 40.7deg);
 
     /* forest */
     --forest-50: oklch(96% 0.012 130deg);
@@ -225,32 +225,62 @@
     --forest-800: oklch(32.5% 0.052 135deg);
     --forest-900: oklch(26% 0.04 135.5deg);
 
-    /* code & terminal */
-    --code-bg: oklch(23% 0.023 69.2deg);
-    --code-bar: oklch(20.2% 0.019 70.2deg);
-    --code-text: oklch(89.7% 0.032 84.6deg);
-    --code-text-dim: oklch(81% 0.038 82.1deg);
-    --code-fname: oklch(73.9% 0.039 84.6deg);
-    --code-amber: oklch(80.3% 0.119 80.1deg);
-    --code-amber-strong: oklch(84.4% 0.111 82.1deg);
-    --term-out-bg: oklch(19.3% 0.019 70.1deg);
-    --term-ok: oklch(79.4% 0.096 128deg);
-    --term-err: oklch(74.3% 0.127 41.1deg);
-    --term-warn: oklch(80.3% 0.119 80.1deg);
-    --term-muted: oklch(60.6% 0.039 81.1deg);
-    --term-cmd: oklch(92.8% 0.029 84.6deg);
-    --term-cyan: oklch(78% 0.073 214deg);
-    --syntax-comment: oklch(60.6% 0.039 81.1deg);
-    --syntax-keyword: oklch(78.9% 0.089 348.3deg);
-    --syntax-function: oklch(80.3% 0.119 80.1deg);
-    --syntax-string: oklch(79.4% 0.096 128deg);
-    --syntax-number: oklch(78.8% 0.116 78.9deg);
-    --syntax-punctuation: oklch(81% 0.038 82.1deg);
-    --dot-red: oklch(66.6% 0.148 30deg);
-    --dot-green: oklch(76.2% 0.115 128.4deg);
-
     /* topic accents */
     --topic-ts: oklch(49.5% 0.137 259.9deg);
     --topic-docker: oklch(51.7% 0.105 239.9deg);
+  }
+}
+
+/* ---------- dark theme · follows the reader's system setting ----------
+   Reassigns tier-1 primitives only, so every role and component follows.
+   Placed after the OKLCH block so it wins in both branches. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --paper: #121210;
+    --paper-2: #1c1b18;
+    --paper-3: #232220;
+    --ink: #eceae3;
+    --ink-soft: #c4c0b5;
+    --muted: #9a968b;
+    --faint: #8c887e;
+    --line: #2c2b27;
+    --line-2: #3a3833;
+    --terracotta-50: #3a2419;
+    --terracotta-200: #6b3a22;
+    --terracotta-500: #ff8a5b;
+    --terracotta-700: #ffa47f;
+    --forest-50: #1f2a19;
+    --forest-500: #a9d48c;
+    --forest-700: #c1e2aa;
+    --topic-ts: #93b8ff;
+    --topic-docker: #7fc4d4;
+    --text-on-primary: #121210;
+    --code-bg: #1c1b18;
+    --code-bar: #181715;
+    --code-text: #eceae3;
+    --code-text-dim: #c4c0b5;
+    --code-fname: #9a968b;
+    --code-amber: #ff8a5b;
+    --code-amber-strong: #ffa47f;
+    --term-out-bg: #181715;
+    --term-ok: #a9d48c;
+    --term-err: #ff8a5b;
+    --term-warn: #f2b56c;
+    --term-muted: #9a968b;
+    --term-cmd: #eceae3;
+    --term-cyan: #93b8ff;
+    --syntax-comment: #9a968b;
+    --syntax-keyword: #f2a3ca;
+    --syntax-function: #93b8ff;
+    --syntax-string: #a9d48c;
+    --syntax-number: #f2b56c;
+    --syntax-punctuation: #c4c0b5;
+    --code-border: rgb(255 255 255 / 10%);
+    --code-hairline: rgb(255 255 255 / 6%);
+    --code-divider: rgb(255 255 255 / 13%);
+    --code-divider-strong: rgb(255 255 255 / 27%);
+    --shadow-hsl: 0deg 0% 0%;
   }
 }

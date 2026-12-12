@@ -4,50 +4,64 @@
    live in base.css; page content lives with each page/component.)
    ============================================================ */
 
-/* ---------- header ---------- */
-.site-header {
+/* ---------- header · floating pill ---------- */
+.header-wrap {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--surface) 86%, transparent);
-  backdrop-filter: blur(10px) saturate(1.1);
-  border-bottom: 1px solid var(--border);
+  padding-top: var(--space-200);
 }
 
-.site-header .bar {
+.site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 66px;
+  gap: var(--space-200);
+  padding: var(--space-50) var(--space-50) var(--space-50) var(--space-250);
+  background: color-mix(in oklab, var(--surface-raised) 88%, transparent);
+  backdrop-filter: blur(10px) saturate(1.1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
 }
 
-.nav {
+.search-btn {
   display: flex;
   align-items: center;
-  gap: var(--space-300);
-}
-
-.nav a {
+  gap: var(--space-100);
+  height: 36px;
+  padding: 0 var(--space-50) 0 var(--space-150);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
   font-family: var(--label);
   font-size: 14px;
+  cursor: pointer;
+  transition:
+    color var(--duration-normal) var(--ease),
+    border-color var(--duration-normal) var(--ease);
+}
+
+.search-btn:hover {
+  color: var(--text-body);
+  border-color: var(--border-strong);
+}
+
+.search-btn kbd {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1;
+  padding: 5px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
   color: var(--text-soft);
-  transition: color var(--duration-normal) var(--ease);
-}
-
-.nav a:hover,
-.nav a.active {
-  color: var(--primary);
-}
-
-.nav .sep {
-  width: 1px;
-  height: 18px;
-  background: var(--border-strong);
+  white-space: nowrap;
 }
 
 /* ---------- section scaffolding ---------- */
 .section {
-  padding: var(--space-800) 0;
+  padding: var(--space-600) 0;
 }
 
 .section.alt {
@@ -64,8 +78,8 @@
 }
 
 .sec-head h2 {
-  font-weight: 500;
-  font-size: 32px;
+  font-weight: 600;
+  font-size: 26px;
   letter-spacing: -0.01em;
   margin: var(--space-100) 0 0;
 }
@@ -80,64 +94,47 @@
 /* ---------- footer ---------- */
 .site-footer {
   border-top: 1px solid var(--border);
-  margin-top: var(--space-250);
-  padding: var(--space-700) 0 var(--space-500);
+  padding: var(--space-500) 0;
 }
 
-.foot-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: var(--space-400);
-}
-
-.foot-grid h4 {
-  font-family: var(--label);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--text-muted);
-  margin: 0 0 var(--space-200);
-  font-weight: 600;
-}
-
-.foot-grid a {
-  display: block;
-  font-family: var(--label);
-  font-size: 14px;
-  color: var(--text-soft);
-  padding: var(--space-50) 0;
-}
-
-.foot-grid a:hover {
-  color: var(--primary);
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-300);
 }
 
 .foot-brand .blurb {
   color: var(--text-muted);
   font-size: 15px;
-  max-width: 32ch;
-  margin: var(--space-150) 0 0;
+  max-width: 40ch;
+  margin: var(--space-100) 0 0;
 }
 
-.foot-bottom {
+.foot-links {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: var(--space-600);
-  padding-top: var(--space-300);
-  border-top: 1px solid var(--border);
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--text-faint);
+  flex-wrap: wrap;
+  gap: var(--space-300);
 }
 
-@media (width <= 900px) {
-  .nav .hide-sm {
-    display: none;
+.foot-links a {
+  font-family: var(--label);
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+.foot-links a:hover {
+  color: var(--primary);
+}
+
+@media (width <= 720px) {
+  .header-wrap {
+    padding: var(--space-150) var(--space-150) 0;
   }
 
-  .foot-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-400);
+  .site-header {
+    gap: var(--space-100);
+    padding-left: var(--space-200);
   }
 }
