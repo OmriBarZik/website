@@ -57,13 +57,13 @@ const code = decodeEntities(await Astro.slots.render('default'))
     border-radius: var(--radius-150);
     overflow: hidden;
     border: 1px solid var(--code-border);
-    box-shadow: var(--shadow);
   }
 
   .codebar {
     display: flex;
     align-items: center;
     gap: var(--space-100);
+    white-space: nowrap;
     padding: var(--space-100) var(--space-200);
     background: var(--code-bar);
     border-bottom: 1px solid var(--code-hairline);
@@ -76,6 +76,9 @@ const code = decodeEntities(await Astro.slots.render('default'))
   }
 
   .codebar .fname {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     margin-left: var(--space-100);
     font-family: var(--mono);
     font-size: 12px;
@@ -100,5 +103,15 @@ const code = decodeEntities(await Astro.slots.render('default'))
   .codebar .copy:hover {
     color: var(--code-fg-bright);
     border-color: var(--code-divider-strong);
+  }
+
+  @media (width <= 720px) {
+    .codebar .dot {
+      display: none;
+    }
+
+    .codebar .fname {
+      margin-left: 0;
+    }
   }
 </style>

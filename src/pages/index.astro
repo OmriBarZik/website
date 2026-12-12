@@ -3,179 +3,181 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FeaturedCard from '../components/FeaturedCard.astro';
 import PostList from '../components/PostList.astro';
-import Sandbox from '../components/Sandbox.astro';
-import Terminal from '../components/Terminal.astro';
-import Subscribe from '../components/Subscribe.svelte';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 const featured = posts[0];
 
-const pipelineCode = `// A tiny functional pipeline — edit me, then hit Run ▸
-const pipe = (...fns) => (x) => fns.reduce((v, f) => f(v), x);
-
-const slugify = pipe(
-  (s) => s.trim().toLowerCase(),
-  (s) => s.replace(/[^a-z0-9]+/g, "-"),
-  (s) => s.replace(/^-+|-+$/g, "")
-);
-
-console.log(slugify("  Hello, fake frontend!  "));
-return slugify("TypeScript & Docker, 2026");`;
-
-const dockerTerminal = {
-  intro: [
-    "[muted]# a multi-stage Dockerfile, simulated. try 'docker build -t app .'[/muted]",
-  ],
-  demo: 'docker build -t app .',
-  commands: {
-    'docker build -t app .': [
-      '[muted]=> [internal] load build definition[/muted]',
-      '[muted]=> [builder 1/4] FROM node:22-alpine[/muted]',
-      '[muted]=> [builder 2/4] COPY package*.json ./[/muted]',
-      '[muted]=> [builder 3/4] RUN npm ci[/muted]   [ok]✓ 4.1s[/ok]',
-      '[muted]=> [builder 4/4] RUN npm run build[/muted]   [ok]✓ 2.3s[/ok]',
-      '[muted]=> [stage-1 1/2] COPY --from=builder /app/dist ./[/muted]',
-      '[ok]✓ built app:latest  ·  final image 78MB[/ok]',
-    ],
-    'docker run -p 3000:3000 app': [
-      '[ok]→ server listening on :3000[/ok]',
-      '[muted]press ctrl-c to stop[/muted]',
-    ],
-    'docker images': [
-      'REPOSITORY   TAG      SIZE',
-      'app          latest   78MB',
-      'node         22-alpine  142MB',
-    ],
-    ls: ['Dockerfile   index.js   package.json   tsconfig.json'],
-  },
-};
+// group series parts by series name, in reading order
+const seriesMap = new Map<string, { total: number; parts: typeof posts }>();
+for (const p of posts) {
+  const s = p.data.series;
+  if (!s) continue;
+  const entry = seriesMap.get(s.name) ?? { total: s.total, parts: [] };
+  entry.parts.push(p);
+  seriesMap.set(s.name, entry);
+}
+const series = [...seriesMap].map(([name, { total, parts }]) => ({
+  name,
+  total,
+  parts: parts.sort(
+    (a, b) => (a.data.series?.part ?? 0) - (b.data.series?.part ?? 0),
+  ),
+}));
 ---
 
-<BaseLayout active="latest">
-  <!-- HERO -->
+<BaseLayout>
   <section class="wrap hero">
-    <div class="hero-grid">
-      <div>
-        <span class="kicker">The notebook of a backend engineer</span>
-        <h1>Writing about the things that <em>actually</em> ship.</h1>
-        <p class="lede">
-          Slow, careful guides on TypeScript, Docker and Node.js — every example
-          runs in a sandbox right here on the page. No setup, no “it works on my
-          machine.”
-        </p>
-        <div class="cta-row">
-          {
-            featured && (
-              <a class="btn btn-primary" href={`/blog/${featured.id}/`}>
-                Read the latest <span class="arr">→</span>
-              </a>
-            )
-          }
-          <a class="btn btn-ghost" href="#latest">All posts</a>
-        </div>
-        <div class="by">
-          <span class="mono cwd">~/</span>
-          <span>A new guide most weeks — TypeScript, Docker &amp; Node.js.</span
-          >
-        </div>
-      </div>
-
-      {featured && <FeaturedCard post={featured} />}
-    </div>
+    <a class="author" href="#about">
+      <span class="avatar" aria-hidden="true">OB</span>
+      <span>
+        <span class="name">Omri Bar-Zik</span>
+        <span class="role"
+          >Senior frontend developer · TypeScript, Docker and Node.js</span
+        >
+      </span>
+    </a>
+    <h1>Writing about the things that <em>actually</em> ship.</h1>
+    <p class="lede">
+      Slow, careful guides on TypeScript, Docker and Node.js. Every example runs
+      in a sandbox right here on the page, so there’s no setup and no “it works
+      on my machine.”
+    </p>
   </section>
 
-  <!-- LATEST (centerpiece) -->
-  <section class="section" id="latest">
+  {
+    featured && (
+      <section class="wrap featured" aria-label="Latest post">
+        <FeaturedCard post={featured} />
+      </section>
+    )
+  }
+
+  <section class="section" id="posts" aria-labelledby="posts-title">
     <div class="wrap">
       <div class="sec-head">
-        <div>
-          <span class="kicker">The writing</span>
-          <h2>Latest posts</h2>
-          <p class="desc">
-            Everything published so far — new guides land most weeks.
-          </p>
-        </div>
-        <a class="btn btn-text" href="/rss.xml"
-          >RSS feed <span class="arr">→</span></a
+        <h2 id="posts-title">All writing</h2>
+        <a class="btn btn-text" href="/blog/"
+          >Archive by topic <span class="arr">→</span></a
         >
       </div>
-
       <PostList posts={posts} />
     </div>
   </section>
 
-  <!-- INTERACTIVE SHOWCASE -->
-  <section class="section alt" id="playground">
-    <div class="wrap">
-      <div class="sec-head">
+  {
+    series.map((s) => (
+      <section class="wrap series" aria-label={`Series: ${s.name}`}>
         <div>
-          <span class="kicker">Run it, don't just read it</span>
-          <h2>Every snippet is a sandbox.</h2>
-          <p class="desc">
-            The thing that makes these guides different: edit the code and hit
-            run — it executes live in your browser, no setup.
+          <p class="kicker">
+            Series · {s.parts.length} of {s.total} published
           </p>
+          <h2>{s.name}</h2>
         </div>
-      </div>
-      <div class="demo-grid">
-        <div>
-          <div class="kicker demo-label demo-label-node">
-            ▶ Node sandbox · editable
-          </div>
-          <Sandbox filename="pipeline.js" lang="js" badge="Node"
-            >{pipelineCode}</Sandbox
+        <ol>
+          {s.parts.map((p) => (
+            <li>
+              <span class="n">
+                {String(p.data.series?.part ?? 0).padStart(2, '0')}
+              </span>
+              <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+
+  <section class="wrap about" id="about" aria-labelledby="about-title">
+    <span class="avatar avatar-lg" aria-hidden="true">OB</span>
+    <div>
+      <p class="kicker">About me</p>
+      <h2 id="about-title">Hi, I’m Omri.</h2>
+      <p class="bio">
+        I’m a senior frontend developer at Gong. A big part of my job is walking
+        into codebases I’ve never seen, inner source and open source, to find
+        bugs and add features. I love open source and digging for treasure in
+        code, and this blog is where I write down what I find.
+      </p>
+      <ul class="facts">
+        <li><span>Now</span><span>Senior frontend developer at Gong</span></li>
+        <li>
+          <span>Talks</span><span
+            >Reversim Summit 2026: navigating T-Rex-sized codebases</span
           >
-        </div>
-        <div>
-          <div class="kicker demo-label demo-label-docker">
-            ▶ Container terminal · simulated
-          </div>
-          <Terminal
-            prompt="~/app $"
-            title="multi-stage build"
-            hint="docker build -t app ."
-            intro={dockerTerminal.intro}
-            demo={dockerTerminal.demo}
-            commands={dockerTerminal.commands}
-          />
-        </div>
+        </li>
+        <li><span>Writes</span><span>Here, and on Medium</span></li>
+      </ul>
+      <div class="links">
+        <a class="btn btn-ghost" href="https://github.com/OmriBarZik">GitHub</a>
+        <a class="btn btn-ghost" href="https://omribarzik.medium.com/">Medium</a
+        >
+        <a class="btn btn-ghost" href="/rss.xml">RSS</a>
       </div>
     </div>
-  </section>
-
-  <!-- SUBSCRIBE -->
-  <section class="wrap subscribe-section" id="about">
-    <Subscribe client:visible />
   </section>
 </BaseLayout>
 
 <style>
   /* hero */
   .hero {
-    padding-top: var(--space-800);
-    padding-bottom: var(--space-700);
+    padding-top: var(--space-600);
+    padding-bottom: var(--space-400);
   }
 
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: var(--space-700);
+  .author {
+    display: inline-flex;
     align-items: center;
+    gap: var(--space-150);
+    font-family: var(--label);
+  }
+
+  .author .name {
+    display: block;
+    font-weight: 600;
+    font-size: 17px;
+  }
+
+  .author .role {
+    display: block;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-full);
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .avatar-lg {
+    width: 160px;
+    height: 160px;
+    font-size: 44px;
   }
 
   .hero h1 {
-    font-weight: 500;
-    font-size: 60px;
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    margin: var(--space-200) 0 0;
+    font-weight: 600;
+    font-size: 52px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin: var(--space-300) 0 0;
+    max-width: 16ch;
     text-wrap: balance;
   }
 
   .hero h1 em {
-    font-style: italic;
+    font-family: var(--serif);
+    font-weight: 400;
     color: var(--primary);
   }
 
@@ -183,68 +185,127 @@ const dockerTerminal = {
     font-size: 20px;
     color: var(--text-soft);
     line-height: 1.5;
-    margin: var(--space-300) 0 0;
-    max-width: 30em;
+    margin: var(--space-200) 0 0;
+    max-width: 34em;
   }
 
-  .hero .cta-row {
-    display: flex;
-    gap: var(--space-150);
-    margin-top: var(--space-400);
-    align-items: center;
+  .featured {
+    padding-bottom: var(--space-200);
   }
 
-  .hero .by {
-    display: flex;
-    align-items: center;
-    gap: var(--space-150);
-    margin-top: var(--space-400);
-    color: var(--text-muted);
-    font-family: var(--label);
-    font-size: 13px;
-  }
-
-  .hero .by .cwd {
-    color: var(--primary);
-    font-size: 12px;
-  }
-
-  /* interactive showcase */
-  .demo-grid {
+  /* series */
+  .series {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-300);
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--space-500);
+    padding-block: var(--space-500);
+    border-top: 1px solid var(--border);
   }
 
-  .demo-label {
-    margin-bottom: var(--space-100);
+  .series h2 {
+    font-size: 28px;
+    margin: var(--space-100) 0 0;
   }
 
-  .demo-label-node {
-    color: var(--secondary);
+  .series ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
-  .demo-label-docker {
-    color: var(--topic-docker);
+  .series li {
+    display: flex;
+    gap: var(--space-200);
+    align-items: baseline;
+    padding: var(--space-150) 0;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--label);
+    font-size: 17px;
   }
 
-  /* subscribe section spacing */
-  .subscribe-section {
-    padding: var(--space-250) var(--space-400) var(--space-800);
+  .series li a:hover {
+    color: var(--primary);
   }
 
-  @media (width <= 900px) {
-    .hero-grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-500);
-    }
+  .series .n {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--primary);
+  }
 
+  /* about */
+  .about {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: var(--space-500);
+    margin-top: var(--space-500);
+    margin-bottom: var(--space-600);
+    padding-block: var(--space-500);
+    border-top: 1px solid var(--border);
+  }
+
+  .about h2 {
+    font-size: 36px;
+    margin: var(--space-100) 0 0;
+  }
+
+  .about .bio {
+    font-size: 19px;
+    color: var(--text-soft);
+    max-width: 36em;
+    margin: var(--space-200) 0 0;
+  }
+
+  .facts {
+    list-style: none;
+    margin: var(--space-300) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-100);
+    font-family: var(--label);
+    font-size: 15px;
+  }
+
+  .facts li {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: var(--space-200);
+  }
+
+  .facts li span:first-child {
+    color: var(--text-muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-100);
+    margin-top: var(--space-300);
+  }
+
+  @media (width <= 720px) {
     .hero h1 {
-      font-size: 46px;
+      font-size: 36px;
     }
 
-    .demo-grid {
+    .hero .lede {
+      font-size: 18px;
+    }
+
+    .series,
+    .about {
       grid-template-columns: 1fr;
+      gap: var(--space-250);
+    }
+
+    .avatar-lg {
+      width: 72px;
+      height: 72px;
+      font-size: 24px;
+    }
+
+    .about h2 {
+      font-size: 30px;
     }
   }
 </style>

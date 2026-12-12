@@ -24,6 +24,7 @@ const fmtDate = (d: Date) =>
 const data = posts.map((p) => ({
   href: `/blog/${p.id}/`,
   title: p.data.title,
+  description: p.data.description.replace(/`/g, ''),
   topic: p.data.topic,
   topicClass: topicClass(p.data.topic),
   readingTime: p.data.readingTime,
@@ -31,4 +32,4 @@ const data = posts.map((p) => ({
 }));
 ---
 
-<PostListIsland client:visible posts={data} topics={[...TOPICS]} />
+<PostListIsland client:load posts={data} topics={[...TOPICS]} />

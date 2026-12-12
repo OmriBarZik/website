@@ -1,39 +1,20 @@
 ---
-// Site footer — brand blurb + link columns + bottom mono line.
+// Site footer — wordmark, a one-line blurb and the outbound links.
 ---
 
 <footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="/">fake frontend<span class="dot">.</span></a>
-        <p class="blurb">
-          A warm, careful blog about the backend craft — TypeScript, Docker,
-          Node, and whatever else is worth writing down.
-        </p>
-      </div>
-      <div>
-        <h4>Topics</h4>
-        <a href="/#latest">TypeScript</a>
-        <a href="/#latest">Docker</a>
-        <a href="/#latest">Node.js</a>
-      </div>
-      <div>
-        <h4>The site</h4>
-        <a href="/#latest">Latest posts</a>
-        <a href="/#playground">Sandboxes</a>
-        <a href="/#about">About</a>
-      </div>
-      <div>
-        <h4>Elsewhere</h4>
-        <a href="#">GitHub</a>
-        <a href="#">Mastodon</a>
-        <a href="/rss.xml">RSS</a>
-      </div>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <a class="brand" href="/">fake frontend<span class="caret"></span></a>
+      <p class="blurb">
+        Careful guides on TypeScript, Docker and Node.js, by Omri Bar-Zik.
+      </p>
     </div>
-    <div class="foot-bottom">
-      <span>© 2026 fake frontend — built in the open.</span>
-      <span>Made with too much coffee.</span>
-    </div>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="/blog/">Archive</a>
+      <a href="https://github.com/OmriBarZik">GitHub</a>
+      <a href="https://omribarzik.medium.com/">Medium</a>
+      <a href="/rss.xml">RSS</a>
+    </nav>
   </div>
 </footer>
